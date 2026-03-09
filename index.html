@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Shalom Restaurante — Cardápio Digital</title>
+  <meta name="description" content="Faça seu pedido online no Shalom Restaurante. Pizzas, Açaí e Pastéis fresquinhos para delivery ou retirada." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─── TOAST ─── -->
+<div id="toast" class="toast"></div>
+
+<!-- ─── OVERLAY ─── -->
+<div id="overlay" class="overlay"></div>
+
+<!-- ─── HEADER ─── -->
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon">✡️</div>
+    <div class="logo-text">
+      <h1>Shalom Restaurante</h1>
+      <span>Delivery & Retirada</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      Aberto
+    </div>
+    <button class="cart-btn" onclick="openCart()" aria-label="Meu carrinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span id="fc-header-total" style="font-size:13px"></span>
+      <div id="cart-badge" class="cart-badge">0</div>
+    </button>
+  </div>
+</header>
+
+<!-- ─── HERO — CINEMATIC ─── -->
+<section class="hero">
+  <!-- Animated BG layers -->
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <!-- Big food image floating top-right -->
+  <img class="hero-food-img" src="img_acai.png" alt="Açaí Shalom" />
+
+  <!-- Main content -->
+  <div class="hero-content">
+    <div class="hero-live-row">
+      <div class="hero-live-badge">
+        <div class="hero-live-dot"></div>
+        Aberto Agora
+      </div>
+      <div class="hero-delivery-time">⚡ 30–45 min</div>
+    </div>
+
+    <div class="hero-headline">
+      <span class="line1">Comida de</span>
+      <span class="line2">Verdade.</span>
+    </div>
+    <p class="hero-sub">Pizza, Açaí e Pastel<br/>direto pra sua porta. 🔥</p>
+
+    <div class="hero-pills">
+      <div class="hero-pill"><span class="pill-num">4.9</span>★ Avaliação</div>
+      <div class="hero-pill"><span class="pill-num">+2k</span> Pedidos</div>
+      <div class="hero-pill">🚚 <span class="pill-num">R$7</span> Entrega</div>
+    </div>
+
+    <div class="hero-cta-row">
+      <button class="hero-cta" onclick="scrollToSection('maisped')">
+        🍕 Ver Cardápio Completo
+      </button>
+      <div class="hero-cta-secondary" onclick="openCart()">🛒</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURED CATEGORY SCROLL ─── -->
+<div class="featured-scroll">
+  <div class="feat-card" onclick="scrollToSection('pizza')">
+    <img src="img_pizza.png" alt="Pizza" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+    <div class="feat-card-emoji" style="display:none">🍕</div>
+    <div class="feat-card-label">🍕 Pizzas</div>
+  </div>
+  <div class="feat-card" onclick="scrollToSection('acai')">
+    <img src="img_acai.png" alt="Açaí" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+    <div class="feat-card-emoji" style="display:none">🥤</div>
+    <div class="feat-card-label">🥤 Açaí</div>
+  </div>
+  <div class="feat-card" onclick="scrollToSection('pastel')">
+    <img src="img_pastel.png" alt="Pastéis" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+    <div class="feat-card-emoji" style="display:none">🥟</div>
+    <div class="feat-card-label">🥟 Pastéis</div>
+  </div>
+  <div class="feat-card" onclick="scrollToSection('bebidas')">
+    <div class="feat-card-emoji">🥤</div>
+    <div class="feat-card-label">🥤 Bebidas</div>
+  </div>
+  <div class="feat-card" onclick="scrollToSection('maisped')">
+    <div class="feat-card-emoji">🔥</div>
+    <div class="feat-card-label">🔥 Populares</div>
+  </div>
+</div>
+
+
+<!-- ─── CATEGORY NAV ─── -->
+<div class="cat-nav-wrapper">
+  <nav class="cat-nav" role="navigation" aria-label="Categorias">
+    <button class="cat-btn active" data-cat="maisped">🔥 Mais Pedidos</button>
+    <button class="cat-btn" data-cat="pizza">🍕 Pizzas</button>
+    <button class="cat-btn" data-cat="acai">🥤 Açaí</button>
+    <button class="cat-btn" data-cat="pastel">🥟 Pastéis</button>
+    <button class="cat-btn" data-cat="bebidas">🥤 Bebidas</button>
+  </nav>
+</div>
+
+<!-- ─── MAIS PEDIDOS ─── -->
+<section class="menu-section pb-fab" id="sec-maisped">
+  <div class="section-header">
+    <div class="section-icon">🔥</div>
+    <div>
+      <div class="section-title">Mais Pedidos</div>
+      <div class="section-subtitle">Os favoritos dos clientes</div>
+    </div>
+  </div>
+  <div class="products-grid" id="grid-maisped"></div>
+</section>
+
+<!-- ─── PIZZAS ─── -->
+<section class="menu-section" id="sec-pizza">
+  <div class="section-header">
+    <div class="section-icon">🍕</div>
+    <div>
+      <div class="section-title">Pizzas</div>
+      <div class="section-subtitle">A partir de R$ 39,90 • Médio ou Grande</div>
+    </div>
+  </div>
+  <div class="products-grid" id="grid-pizza"></div>
+</section>
+
+<!-- ─── AÇAÍ ─── -->
+<section class="menu-section" id="sec-acai">
+  <div class="section-header">
+    <div class="section-icon">🥤</div>
+    <div>
+      <div class="section-title">Açaí</div>
+      <div class="section-subtitle">200ml a 500ml • Monte do seu jeito</div>
+    </div>
+  </div>
+  <div class="products-grid" id="grid-acai"></div>
+</section>
+
+<!-- ─── PASTÉIS ─── -->
+<section class="menu-section" id="sec-pastel">
+  <div class="section-header">
+    <div class="section-icon">🥟</div>
+    <div>
+      <div class="section-title">Pastéis</div>
+      <div class="section-subtitle">Fresquinhos na hora • Massa crocante</div>
+    </div>
+  </div>
+  <div class="products-grid" id="grid-pastel"></div>
+</section>
+
+<!-- ─── BEBIDAS ─── -->
+<section class="menu-section" id="sec-bebidas" style="padding-bottom: 120px;">
+  <div class="section-header">
+    <div class="section-icon">🥤</div>
+    <div>
+      <div class="section-title">Bebidas</div>
+      <div class="section-subtitle">Refrescantes para acompanhar</div>
+    </div>
+  </div>
+  <div class="products-grid" id="grid-bebidas"></div>
+</section>
+
+<!-- ─── FLOATING CART ─── -->
+<div class="floating-cart" id="floating-cart">
+  <button class="floating-cart-btn" onclick="openCart()" aria-label="Ver carrinho">
+    <div class="fc-left">
+      <div class="fc-count" id="fc-count">0</div>
+      <span class="fc-label">Ver Carrinho</span>
+    </div>
+    <span class="fc-total" id="fc-total">R$ 0,00</span>
+  </button>
+</div>
+
+<!-- ─── UPSELL POPUP ─── -->
+<div class="upsell-popup" id="upsell-popup">
+  <button class="upsell-close" onclick="closeUpsell()">✕</button>
+  <div class="upsell-title">🎯 Que tal adicionar também?</div>
+  <div class="upsell-chips">
+    <div class="upsell-chip" onclick="scrollToSection('bebidas')">🥤 Bebida</div>
+    <div class="upsell-chip" onclick="scrollToSection('acai')">🥤 Açaí</div>
+    <div class="upsell-chip" onclick="scrollToSection('pastel')">🥟 Pastel</div>
+    <div class="upsell-chip" onclick="scrollToSection('pizza')">🍕 Pizza</div>
+  </div>
+</div>
+
+<!-- ─── CART MODAL ─── -->
+<div class="modal" id="cart-modal" role="dialog" aria-label="Carrinho" aria-modal="true">
+  <div class="modal-handle"></div>
+  <div class="modal-header">
+    <span class="modal-title">🛒 Meu Carrinho</span>
+    <button class="modal-close" onclick="closeModal('cart-modal')" aria-label="Fechar">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="cart-header-info">
+      <span>🏠</span>
+      <span>Taxa de entrega: <strong>R$ 7,00</strong> • Retirada: <strong>Grátis</strong></span>
+    </div>
+
+    <div id="cart-empty" class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Carrinho vazio</h3>
+      <p>Adicione itens do cardápio para fazer seu pedido!</p>
+    </div>
+
+    <div class="cart-items" id="cart-items-container"></div>
+
+    <div class="cart-summary" id="cart-summary" style="display:none">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">R$ 0,00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Taxa de entrega</span>
+        <span id="cart-fee">R$ 7,00</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+    </div>
+
+    <button class="cart-checkout-btn" id="cart-checkout-btn" onclick="openCheckout()" style="display:none">
+      <span>🎉</span>
+      <span>Finalizar Pedido</span>
+      <span>→</span>
+    </button>
+  </div>
+</div>
+
+<!-- ─── CONFIGURATOR MODAL ─── -->
+<div class="modal" id="config-modal" role="dialog" aria-modal="true">
+  <div class="modal-handle"></div>
+  <div class="modal-header">
+    <span class="modal-title" id="config-modal-title">Configure seu pedido</span>
+    <button class="modal-close" onclick="closeModal('config-modal')" aria-label="Fechar">✕</button>
+  </div>
+  <div class="modal-body" id="config-modal-body"></div>
+</div>
+
+<!-- ─── CHECKOUT MODAL ─── -->
+<div class="modal" id="checkout-modal" role="dialog" aria-label="Checkout" aria-modal="true">
+  <div class="modal-handle"></div>
+  <div class="modal-header">
+    <span class="modal-title">📝 Finalizar Pedido</span>
+    <button class="modal-close" onclick="closeModal('checkout-modal')" aria-label="Fechar">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="checkout-form">
+
+      <!-- Dados pessoais -->
+      <div>
+        <div class="form-label" style="margin-bottom:10px;font-size:13px;color:var(--purple-300);font-weight:700">👤 Seus Dados</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="form-group">
+            <label class="form-label" for="f-name">Nome *</label>
+            <input class="form-input" id="f-name" type="text" placeholder="Seu nome completo" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-phone">Telefone / WhatsApp *</label>
+            <input class="form-input" id="f-phone" type="tel" placeholder="(00) 90000-0000" autocomplete="tel" />
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Forma de entrega -->
+      <div>
+        <div class="form-label" style="margin-bottom:10px;font-size:13px;color:var(--purple-300);font-weight:700">🏍️ Forma de Entrega</div>
+        <div class="toggle-group">
+          <button class="toggle-btn active" data-type="delivery">🏍️ Delivery</button>
+          <button class="toggle-btn" data-type="retirada">🏪 Retirada no Local</button>
+        </div>
+      </div>
+
+      <!-- Endereço (condicional) -->
+      <div id="address-section">
+        <div class="form-label" style="margin-bottom:10px;font-size:13px;color:var(--purple-300);font-weight:700">📍 Endereço de Entrega</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="form-group">
+            <label class="form-label" for="f-addr">Rua / Avenida *</label>
+            <input class="form-input" id="f-addr" type="text" placeholder="Nome da rua ou avenida" autocomplete="street-address" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f-num">Número *</label>
+              <input class="form-input" id="f-num" type="text" placeholder="Ex: 123" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-bairro">Bairro *</label>
+              <input class="form-input" id="f-bairro" type="text" placeholder="Bairro" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-comp">Complemento</label>
+            <input class="form-input" id="f-comp" type="text" placeholder="Apto, bloco, referência..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Pagamento -->
+      <div>
+        <div class="form-label" style="margin-bottom:10px;font-size:13px;color:var(--purple-300);font-weight:700">💳 Forma de Pagamento</div>
+        <div class="payment-grid">
+          <button class="pay-btn active" data-pay="pix">
+            <span class="pay-icon">🔵</span>
+            <span>PIX</span>
+          </button>
+          <button class="pay-btn" data-pay="dinheiro">
+            <span class="pay-icon">💵</span>
+            <span>Dinheiro</span>
+          </button>
+          <button class="pay-btn" data-pay="cartao">
+            <span class="pay-icon">💳</span>
+            <span>Cartão</span>
+          </button>
+        </div>
+        <div class="change-field" id="change-field">
+          <div class="form-group" style="margin-top:10px">
+            <label class="form-label" for="f-change">Troco para quanto?</label>
+            <input class="form-input" id="f-change" type="number" placeholder="Ex: 50,00" step="0.01" />
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Total -->
+      <div class="checkout-total-row" id="checkout-total-display">
+        <span>💰 Total do Pedido</span>
+        <span id="checkout-total-val">R$ 0,00</span>
+      </div>
+
+      <button class="checkout-submit-btn" onclick="submitOrder()">
+        <span>✅</span>
+        <span>Confirmar Pedido</span>
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─── SUCCESS SCREEN ─── -->
+<div class="success-screen" id="success-screen">
+  <div class="success-icon">✅</div>
+  <h2>Pedido Confirmado!</h2>
+  <p>Seu pedido foi recebido com sucesso.<br/>Em breve o restaurante iniciará o preparo.</p>
+  <div class="success-order-num" id="success-order-num">#1</div>
+  <p style="font-size:12px;color:rgba(255,255,255,0.5)">Acompanhe seu pedido pelo WhatsApp</p>
+  <button class="success-back-btn" onclick="closeSuccess()">🏠 Voltar ao Cardápio</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+// ─── RENDER CATALOG ──────────────────────────────────────────────────────────
+function renderCatalog() {
+  const secs = ['maisped','pizza','acai','pastel','bebidas'];
+  secs.forEach(sec => {
+    const grid = document.getElementById('grid-' + sec);
+    if (!grid) return;
+    const cat = CATALOG[sec];
+    if (!cat) return;
+    grid.innerHTML = cat.items.map(item => productCard(item, sec)).join('');
+  });
+}
+
+function productCard(item, sec) {
+  const priceLabel = item.fromPrice
+    ? `<span class="product-price-from">A partir de</span>R$ ${item.fromPrice.toFixed(2).replace('.', ',')}`
+    : item.price
+      ? `R$ ${item.price.toFixed(2).replace('.', ',')}`
+      : `A partir de R$ ${PIZZA_SIZES[0].price.toFixed(2).replace('.',',')}`;
+
+  // O clique agora chama a função auxiliar que tem acesso ao CATALOG
+  const addAction = `handleCardClick('${sec}', '${item.id}')`;
+
+  // Image: real photo with emoji fallback
+  const imgEl = item.img
+    ? `<img class="product-img" src="${item.img}" alt="${item.name}" loading="lazy"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+       <div class="product-img-placeholder" style="display:none">${item.emoji}</div>`
+    : `<div class="product-img-placeholder">${item.emoji}</div>`;
+
+  return `
+    <div class="product-card" onclick="${addAction}" role="button" tabindex="0" aria-label="Adicionar ${item.name}">
+      ${item.popular ? '<div class="badge-popular">⭐ Popular</div>' : ''}
+      <div class="product-card-inner">
+        ${imgEl}
+        <div class="product-info">
+          <div class="product-name">${item.name}</div>
+          <div class="product-desc">${item.desc}</div>
+          <div class="product-footer">
+            <div class="product-price">${priceLabel}</div>
+            <button class="add-btn" aria-label="Adicionar">＋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function handleCardClick(sec, id) {
+  const item = CATALOG[sec]?.items.find(i => i.id === id);
+  if (!item) return;
+
+  if (item.type === 'pizza' || item.type === 'pizza_quick') {
+    openPizzaConfig(item);
+  } else if (item.type === 'acai' || item.type === 'acai_quick') {
+    openAcaiConfig();
+  } else {
+    addSimpleToCart(item);
+  }
+}
+
+function scrollToSection(sec) {
+  closeUpsell();
+  const el = document.getElementById('sec-' + sec);
+  if (el) {
+    const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+    window.scrollTo({ top: offset, behavior: 'smooth' });
+  }
+}
+
+renderCatalog();
+</script>
+</body>
+</html>
